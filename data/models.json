@@ -1,0 +1,7 @@
+[
+  {"name": "tiny-1b", "billions": 1, "bytes": 2},
+  {"name": "small-7b", "billions": 7, "bytes": 2},
+  {"name": "small-7b-4bit", "billions": 7, "bytes": 0.5},
+  {"name": "medium-45b-4bit", "billions": 45, "bytes": 0.5},
+  {"name": "large-70b", "billions": 70, "bytes": 2}
+]

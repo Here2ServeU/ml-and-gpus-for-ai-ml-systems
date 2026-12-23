@@ -1,0 +1,11 @@
+{
+  "job": "Fine-tune small-7b on 10,000 shelter notes",
+  "needs_gpu_gb": 20,
+  "deadline_hours": 12,
+  "machines": [
+    {"name": "laptop", "gpu_gb": 0, "hours": 400, "dollars_per_hour": 0.00},
+    {"name": "cpu-server", "gpu_gb": 0, "hours": 150, "dollars_per_hour": 0.40},
+    {"name": "gpu-24gb", "gpu_gb": 24, "hours": 10, "dollars_per_hour": 1.20},
+    {"name": "gpu-80gb", "gpu_gb": 80, "hours": 4, "dollars_per_hour": 4.00}
+  ]
+}
