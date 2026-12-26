@@ -1,33 +1,29 @@
-# Lesson 2.2: Why AI Needs GPUs
+# Lesson 4: Why AI Needs GPUs
 
-**Stage 2: Deep Learning and the Chip** · 25 minutes · free, on a normal laptop. No GPU needed
+25 minutes · free, on a normal laptop. No GPU needed
 
 > **Core idea:** One expert chef, or a thousand helpers?
 
+**Before you start:** look for `(.venv)` at the start of your prompt. Not there? [Turn on your box](../START-HERE.md#turn-on-your-box).
 **Remember this?** What changes during training? *(The weights.)*
+Every command works on Mac and Windows, typed exactly as written, from the course folder.
 
 ## The story
 
 You need 10,000 carrots chopped. One master chef is fast, but works on a few at a time. A thousand helpers
 finish first.
 
-## The three steps
+**Your station:** the fourth one. You **bring in the helpers**.
 
-| Step | What you do |
-|---|---|
-| **1. Know the job** | Many small sums at once |
-| **2.** | Do the memory math |
-| **3. Read the meter** | Nvidia-smi |
+```text
+taste and fix -> catch the memorizer -> stack the cooks -> [BRING IN THE HELPERS] -> rent the kitchen
+```
 
-## New words
+**Three steps today:**
 
-| Word | Plain words |
-|---|---|
-| **GPU** | A chip that does many small sums at once |
-| **VRAM** | The GPU's own memory |
-| **Batch** | Examples handled together |
-| **Precision** | How many bytes each number uses |
-| **Quantization** | Storing numbers in fewer bits |
+1. **Know the job:** many small sums at once
+2. Do the memory math
+3. **Read the meter:** `nvidia-smi`
 
 ## Your 25 minutes
 
@@ -52,9 +48,11 @@ Your network did thousands of small sums, and most of them didn't need to wait f
 
 Even without a GPU, you can feel the idea. Here are 200,000 small sums, one at a time and then all together:
 
+**Guess first:** will both ways give the same answer?
+
 <!-- run -->
 ```bash
-python stage-2/lesson-2-2/demo/chef_or_helpers.py
+python lesson-04-why-ai-needs-gpus/demo/chef_or_helpers.py
 ```
 
 **You should see:**
@@ -66,6 +64,16 @@ faster together: True
 
 Same answer, less waiting. numpy hands the whole pile over at once. A GPU takes that idea much further.
 
+## New words
+
+| Word | Plain words |
+|---|---|
+| **GPU** | A chip that does many small sums at once |
+| **VRAM** | The GPU's own memory |
+| **Batch** | Examples handled together |
+
+Two more, for later in this lesson: **Precision**: how many bytes each number uses. **Quantization**: storing numbers in fewer bits.
+
 ## 2. Will It Fit? (5 min)
 
 A GPU has its own memory, called **VRAM**. If the model doesn't fit, it won't run. So do this math first:
@@ -74,9 +82,11 @@ A GPU has its own memory, called **VRAM**. If the model doesn't fit, it won't ru
 memory = how many numbers x bytes for each number, plus working space
 ```
 
+**Guess first:** will a model with 7 billion numbers fit in 16 GB?
+
 <!-- run -->
 ```bash
-python stage-2/lesson-2-2/demo/memory_math.py
+python lesson-04-why-ai-needs-gpus/demo/memory_math.py
 ```
 
 **You should see:**
@@ -96,9 +106,11 @@ it also keeps the corrections.
 
 `nvidia-smi` is the dashboard of a GPU. You type it on the computer that has the GPU. Here's a saved report, so you can practice:
 
+**Guess first:** which number tells you if the GPU is busy?
+
 <!-- run -->
 ```bash
-python stage-2/lesson-2-2/demo/read_meter.py
+python lesson-04-why-ai-needs-gpus/demo/read_meter.py
 ```
 
 **You should see:**
@@ -133,7 +145,7 @@ A **batch** is how many examples you handle together. Bigger batches keep the he
 
 <!-- run -->
 ```bash
-python stage-2/lesson-2-2/demo/batch_plan.py
+python lesson-04-why-ai-needs-gpus/demo/batch_plan.py
 ```
 
 **You should see:**
@@ -143,7 +155,7 @@ batch 8: needs 18.0 of 24 GB
 fits
 ```
 
-1. Open `stage-2/lesson-2-2/demo/batch_plan.py`. Change `BATCH = 8` to `16`. Save, and run it. It still fits.
+1. Open `lesson-04-why-ai-needs-gpus/demo/batch_plan.py`. Change `BATCH = 8` to `16`. Save, and run it. It still fits.
 2. Try `32`.
 
 **You should see:**
@@ -165,7 +177,7 @@ Five models, three GPUs. Which ones fit? Copy the half-done file:
 
 | Mac · Linux | Windows (PowerShell) |
 |---|---|
-| `cp stage-2/lesson-2-2/practice/gpu_fit.py my-work/` | `Copy-Item stage-2/lesson-2-2/practice/gpu_fit.py my-work/` |
+| `cp lesson-04-why-ai-needs-gpus/practice/gpu_fit.py my-work/` | `Copy-Item lesson-04-why-ai-needs-gpus/practice/gpu_fit.py my-work/` |
 
 Open `my-work/gpu_fit.py`, and fill the two gaps:
 
@@ -182,14 +194,14 @@ python my-work/gpu_fit.py
 
 ## Checkpoint
 
-| Mac · Linux | Windows, or no `make` |
+| Mac and Windows | Shortcut, if you have `make` |
 |---|---|
-| `make my-check LESSON=2.2` | `python course.py my-check 2.2` |
+| `python course.py my-check 4` | `make my-check LESSON=4` |
 
 **You should see:**
 
 ```text
-Lesson 2.2 - Why AI Needs GPUs
+Lesson 4 - Why AI Needs GPUs
   Score: 3 / 3
 ```
 
@@ -199,11 +211,11 @@ The checker also tries models and GPUs you haven't seen, so let the code do the 
 
 ## Stuck?
 
-| You see | Do this |
-|---|---|
-| `NameError: name '____' is not defined` | A gap is still there. Search the file for `____` |
-| "Did you add the working space?" | Multiply by `WORKING_SPACE`, not only by the bytes |
-| `TypeError: string indices` | `model` is a dictionary. Ask for `model["billions"]` |
+| You see | What it means | Do this |
+|---|---|---|
+| `NameError: name '____' is not defined` | Python met a gap you haven't filled | Search the file for `____` |
+| "Did you add the working space?" | A model needs room to work, not only to sit | Multiply by `WORKING_SPACE`, not only by the bytes |
+| `TypeError: string indices` | You're using the whole model as if it were a list | `model` is a dictionary. Ask for `model["billions"]` |
 
 ## Self-check
 
@@ -225,7 +237,7 @@ Use the carrots. Then do the 7 billion math out loud, with no computer.
 
 **You can do the memory math.** Next: spend money wisely.
 
-Go to **[Lesson 3.1: Save, Resume, and Choose the Machine](../../stage-3/lesson-3-1/README.md)**.
+Go to **[Lesson 5: Save, Resume, and Choose the Machine](../lesson-05-save-resume-choose-the-machine/README.md)**.
 
 ---
 

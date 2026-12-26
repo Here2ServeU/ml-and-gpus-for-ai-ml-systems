@@ -1,32 +1,29 @@
-# Lesson 2.1: A Small Neural Network
+# Lesson 3: A Small Neural Network
 
-**Stage 2: Deep Learning and the Chip** · 25 minutes · free, on a normal laptop. No GPU needed
+25 minutes · free, on a normal laptop. No GPU needed
 
 > **Core idea:** Small steps, stacked in layers.
 
+**Before you start:** look for `(.venv)` at the start of your prompt. Not there? [Turn on your box](../START-HERE.md#turn-on-your-box).
 **Remember this?** Which set picks the best model? *(The validation set, not the test set.)*
+Every command works on Mac and Windows, typed exactly as written, from the course folder.
 
 ## The story
 
 To tell a cat from a dog, one friend checks the ears, one checks the nose, and one checks the tail. A last
 friend listens to all three and decides.
 
-## The three steps
+**Your station:** the third one. You **stack the cooks** in layers.
 
-| Step | What you do |
-|---|---|
-| **1.** | Stack the layers |
-| **2.** | Run it forward to get a guess |
-| **3.** | Send the error back and adjust |
+```text
+taste and fix -> catch the memorizer -> [STACK THE COOKS] -> bring in the helpers -> rent the kitchen
+```
 
-## New words
+**Three steps today:**
 
-| Word | Plain words |
-|---|---|
-| **Neural network** | Layers of small math steps |
-| **Weight** | A number the model adjusts |
-| **Layer** | One row of steps |
-| **Epoch** | One pass through all the data |
+1. Stack the layers
+2. Run it forward to get a guess
+3. Send the error back and adjust
 
 ## Your 25 minutes
 
@@ -46,9 +43,11 @@ One friend checks the ears. One checks the nose. One checks the tail. A last fri
 In a network, each friend is a small sum: **multiply, add, pass it on**. The number you multiply by is a **weight**. It says how
 much that clue matters.
 
+**Guess first:** which score will be higher, cat or dog?
+
 <!-- run -->
 ```bash
-python stage-2/lesson-2-1/demo/one_layer.py
+python lesson-03-a-small-neural-network/demo/one_layer.py
 ```
 
 **You should see:**
@@ -64,13 +63,25 @@ Pointy ears push toward cat, and a long nose pushes hard toward dog. This animal
 One row of these sums is a **layer**. Stack two or more, and you have a **neural network**. The last step, "below zero becomes 0",
 matters. Without it, two layers would do no more than one.
 
+## New words
+
+| Word | Plain words |
+|---|---|
+| **Neural network** | Layers of small math steps |
+| **Weight** | A number the model adjusts |
+| **Layer** | One row of steps |
+
+One more, for later in this lesson: **Epoch**: one pass through all the data.
+
 ## 2. Forward and Back (5 min)
 
 Get a pencil. Here is one guess and one correction, with a single weight:
 
+**Guess first:** the guess is too low. Will the weight go up or down?
+
 <!-- run -->
 ```bash
-python stage-2/lesson-2-1/demo/one_correction.py
+python lesson-03-a-small-neural-network/demo/one_correction.py
 ```
 
 **You should see:**
@@ -93,9 +104,11 @@ A big network does this for every weight at once. Going back through the layers 
 
 Our network looks at tiny pictures, 5 dots by 5. Some dots are flipped by mistake, like dust on a photo.
 
+**Guess first:** can you still read the letters with dust on them?
+
 <!-- run -->
 ```bash
-python stage-2/lesson-2-1/demo/pictures.py
+python lesson-03-a-small-neural-network/demo/pictures.py
 ```
 
 **You should see:**
@@ -139,7 +152,7 @@ The **learning rate** is the size of each step. Picture walking down into a vall
 
 <!-- run -->
 ```bash
-python stage-2/lesson-2-1/demo/too_fast.py
+python lesson-03-a-small-neural-network/demo/too_fast.py
 ```
 
 **You should see:**
@@ -153,7 +166,7 @@ step 5: loss 0.3
 step 6: loss 0.1
 ```
 
-1. Open `stage-2/lesson-2-1/demo/too_fast.py`. Change `RATE = 0.2` to `RATE = 1.1`. Save, and run it.
+1. Open `lesson-03-a-small-neural-network/demo/too_fast.py`. Change `RATE = 0.2` to `RATE = 1.1`. Save, and run it.
 2. The loss goes **up**: 16.0, 23.0, 33.2 and on. Each step jumps over the bottom, and lands higher on the other side.
 3. Now try `0.01`. It goes down, but so slowly that you'd wait all day.
 4. Put `0.2` back.
@@ -168,7 +181,7 @@ Copy the half-done file:
 
 | Mac · Linux | Windows (PowerShell) |
 |---|---|
-| `cp stage-2/lesson-2-1/practice/tiny_net.py my-work/` | `Copy-Item stage-2/lesson-2-1/practice/tiny_net.py my-work/` |
+| `cp lesson-03-a-small-neural-network/practice/tiny_net.py my-work/` | `Copy-Item lesson-03-a-small-neural-network/practice/tiny_net.py my-work/` |
 
 Open `my-work/tiny_net.py`, and fill the three gaps:
 
@@ -185,14 +198,14 @@ python my-work/tiny_net.py
 
 ## Checkpoint
 
-| Mac · Linux | Windows, or no `make` |
+| Mac and Windows | Shortcut, if you have `make` |
 |---|---|
-| `make my-check LESSON=2.1` | `python course.py my-check 2.1` |
+| `python course.py my-check 3` | `make my-check LESSON=3` |
 
 **You should see:**
 
 ```text
-Lesson 2.1 - A Small Neural Network
+Lesson 3 - A Small Neural Network
   Score: 3 / 3
 ```
 
@@ -202,12 +215,12 @@ The checker loads your saved network and shows it 400 pictures it has never seen
 
 ## Stuck?
 
-| You see | Do this |
-|---|---|
-| `NameError: name '____' is not defined` | A gap is still there. Search the file for `____` |
-| `matmul: ... mismatch` | Put `X` first, then `@`, then the weights |
-| The loss stays near 1.1 | The weights aren't moving. Check gap 2 |
-| `AttributeError: 'bool' object has no attribute 'mean'` | Compare the whole list of guesses with the whole list of answers |
+| You see | What it means | Do this |
+|---|---|---|
+| `NameError: name '____' is not defined` | Python met a gap you haven't filled | Search the file for `____` |
+| `matmul: ... mismatch` | The two tables don't line up | Put `X` first, then `@`, then the weights |
+| The loss stays near 1.1 | The network isn't learning | The weights aren't moving. Check gap 2 |
+| `AttributeError: 'bool' object has no attribute 'mean'` | You compared one thing, not the whole list | Compare the whole list of guesses with the whole list of answers |
 
 ## Self-check
 
@@ -229,7 +242,7 @@ Be a network with friends. Each one checks one clue on a picture and says a numb
 
 **You trained a neural network.** Next: why it wants a gaming chip.
 
-Go to **[Lesson 2.2: Why AI Needs GPUs](../../stage-2/lesson-2-2/README.md)**.
+Go to **[Lesson 4: Why AI Needs GPUs](../lesson-04-why-ai-needs-gpus/README.md)**.
 
 ---
 
