@@ -1,32 +1,30 @@
-# Lesson 1.1: Learning From Examples
+# Lesson 1: Learning From Examples
 
-**Stage 1: How Machines Learn** · 25 minutes · free, on a normal laptop. No GPU needed
+25 minutes · free, on a normal laptop. No GPU needed
 
 > **Core idea:** Show it examples. It finds the pattern.
 
+**Before you start:** finish [START-HERE.md](../START-HERE.md). Open the course in VS Code, then open its terminal.
+In the terminal, look for `(.venv)` at the start of your prompt. Not there? [Turn on your box](../START-HERE.md#turn-on-your-box).
 **Remember this?** What does F1 tell you that accuracy hides? *(Whether the model finds the rare yeses.)*
+Every command works on Mac and Windows, typed exactly as written, from the course folder.
 
 ## The story
 
 Nobody gives a child a rule book for "dog." You point at dogs. After enough of them, the child points at a new
 one and says "dog."
 
-## The three steps
+**Your station:** the first one. You **taste and fix**: guess, measure, adjust.
 
-| Step | What you do |
-|---|---|
-| **1. Show it** | Examples with answers |
-| **2.** | Let it guess, and measure how wrong it is |
-| **3.** | Adjust and repeat |
+```text
+[TASTE AND FIX] -> catch the memorizer -> stack the cooks -> bring in the helpers -> rent the kitchen
+```
 
-## New words
+**Three steps today:**
 
-| Word | Plain words |
-|---|---|
-| **Feature** | A fact the model looks at |
-| **Label** | The right answer |
-| **Training** | Learning from examples |
-| **Loss** | How wrong the guess is |
+1. **Show it:** examples with answers
+2. Let it guess, and measure how wrong it is
+3. Adjust and repeat
 
 ## Your 25 minutes
 
@@ -52,13 +50,25 @@ Every rule has an exception, and you'd never finish. So we turn it around:
 
 Use rules when the rules are short and clear, like adding tax. Use examples when nobody can write the rules down.
 
+## New words
+
+| Word | Plain words |
+|---|---|
+| **Feature** | A fact the model looks at |
+| **Label** | The right answer |
+| **Training** | Learning from examples |
+
+One more, for later in this lesson: **Loss**: how wrong the guess is.
+
 ## 2. Features and Labels (4 min)
 
 A model only reads numbers. So we turn each pet card into numbers first.
 
+**Guess first:** how does a model read the word "dog"?
+
 <!-- run -->
 ```bash
-python stage-1/lesson-1-1/demo/one_card.py
+python lesson-01-learning-from-examples/demo/one_card.py
 ```
 
 **You should see:**
@@ -87,7 +97,7 @@ Here's the smallest model there is. It has **one dial**. The hidden pattern is "
 
 <!-- run -->
 ```bash
-python stage-1/lesson-1-1/demo/one_dial.py
+python lesson-01-learning-from-examples/demo/one_dial.py
 ```
 
 **You should see:**
@@ -118,7 +128,7 @@ This little model sorts fruit by weight. It gets all six tests right:
 
 <!-- run -->
 ```bash
-python stage-1/lesson-1-1/demo/mixed_labels.py
+python lesson-01-learning-from-examples/demo/mixed_labels.py
 ```
 
 **You should see:**
@@ -127,7 +137,7 @@ python stage-1/lesson-1-1/demo/mixed_labels.py
 right: 6 of 6
 ```
 
-1. Open `stage-1/lesson-1-1/demo/mixed_labels.py`. Change `MIX = False` to `MIX = True`. Save, and run it.
+1. Open `lesson-01-learning-from-examples/demo/mixed_labels.py`. Change `MIX = False` to `MIX = True`. Save, and run it.
 
 **You should see:**
 
@@ -148,7 +158,7 @@ Copy the half-done file:
 
 | Mac · Linux | Windows (PowerShell) |
 |---|---|
-| `cp stage-1/lesson-1-1/practice/train_pets.py my-work/` | `Copy-Item stage-1/lesson-1-1/practice/train_pets.py my-work/` |
+| `cp lesson-01-learning-from-examples/practice/train_pets.py my-work/` | `Copy-Item lesson-01-learning-from-examples/practice/train_pets.py my-work/` |
 
 Open `my-work/train_pets.py`, and fill the three gaps:
 
@@ -164,14 +174,14 @@ python my-work/train_pets.py
 
 ## Checkpoint
 
-| Mac · Linux | Windows, or no `make` |
+| Mac and Windows | Shortcut, if you have `make` |
 |---|---|
-| `make my-check LESSON=1.1` | `python course.py my-check 1.1` |
+| `python course.py my-check 1` | `make my-check LESSON=1` |
 
 **You should see:**
 
 ```text
-Lesson 1.1 - Learning From Examples
+Lesson 1 - Learning From Examples
   Score: 3 / 3
 ```
 
@@ -179,12 +189,12 @@ If something is off, it gives you a hint. It never shows the answer.
 
 ## Stuck?
 
-| You see | Do this |
-|---|---|
-| `NameError: name '____' is not defined` | A gap is still there. Search the file for `____` |
-| The loss goes **up** | The weights move the wrong way. Wrong is the guess minus the truth |
-| `f1( ) missing 1 required argument` | It needs the truth first, then the guesses |
-| `No module named 'numpy'` | You're outside the box. Turn on `.venv` |
+| You see | What it means | Do this |
+|---|---|---|
+| `NameError: name '____' is not defined` | Python met a gap you haven't filled | Search the file for `____` |
+| The loss goes **up** | Each step makes the guess worse | The weights move the wrong way. Wrong is the guess minus the truth |
+| `f1( ) missing 1 required argument` | The score needs two lists | It needs the truth first, then the guesses |
+| `No module named 'numpy'` | Python can't find numpy | You're outside the box. Turn on `.venv` |
 
 ## Self-check
 
@@ -206,7 +216,7 @@ Play the dial game. Think of a number, and only answer "too high" or "too low". 
 
 **You trained a model.** Next: catch one that cheats.
 
-Go to **[Lesson 1.2: Memorizing vs. Learning](../../stage-1/lesson-1-2/README.md)**.
+Go to **[Lesson 2: Memorizing vs. Learning](../lesson-02-memorizing-vs-learning/README.md)**.
 
 ---
 

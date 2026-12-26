@@ -131,9 +131,9 @@ def check_resume(work):
 
 
 LESSONS = {
-    "1.1": ("Learning From Examples", "train a small model that beats a baseline", ["train_pets.py"], check_train),
-    "1.2": ("Memorizing vs. Learning", "catch a model that memorizes, and fix it", ["fix_overfit.py"], check_gap),
-    "2.1": ("A Small Neural Network", "train and save a tiny neural network", ["tiny_net.py"], check_net),
-    "2.2": ("Why AI Needs GPUs", "work out if a model fits on a GPU", ["gpu_fit.py"], check_fit),
-    "3.1": ("Save, Resume, and Choose the Machine", "resume training, and plan the machine", ["resume_train.py", "machine_plan.md"], check_resume),
+    "1": ("Learning From Examples", "train a small model that beats a baseline", ["train_pets.py"], check_train),
+    "2": ("Memorizing vs. Learning", "catch a model that memorizes, and fix it", ["fix_overfit.py"], check_gap),
+    "3": ("A Small Neural Network", "train and save a tiny neural network", ["tiny_net.py"], check_net),
+    "4": ("Why AI Needs GPUs", "work out if a model fits on a GPU", ["gpu_fit.py"], check_fit),
+    "5": ("Save, Resume, and Choose the Machine", "resume training, and plan the machine", ["resume_train.py", "machine_plan.md"], check_resume),
 }

@@ -1,4 +1,4 @@
-"""One training step for a tiny network, with momentum. Lesson 3.1 uses it, so you can think about saving."""
+"""One training step for a tiny network, with momentum. Lesson 5 uses it, so you can think about saving."""
 import numpy as np
 
 

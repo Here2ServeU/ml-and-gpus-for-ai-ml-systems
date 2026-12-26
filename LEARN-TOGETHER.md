@@ -17,11 +17,11 @@ You don't need to know the topic to help someone learn it. You need to ask good 
 
 | Lesson | Ask |
 |:-:|---|
-| 1.1 | How would you teach someone what a "dog" is, without using rules? |
-| 1.2 | When did you memorize something for a test and forget it a week later? |
-| 2.1 | If three friends each check one thing, who should make the final call? |
-| 2.2 | What job at home goes faster with ten helpers? What job doesn't? |
-| 3.1 | What have you lost because you didn't press save? |
+| 1 | How would you teach someone what a "dog" is, without using rules? |
+| 2 | When did you memorize something for a test and forget it a week later? |
+| 3 | If three friends each check one thing, who should make the final call? |
+| 4 | What job at home goes faster with ten helpers? What job doesn't? |
+| 5 | What have you lost because you didn't press save? |
 
 ## The membership
 

@@ -21,4 +21,4 @@ that does the job.
 **Where the picture stops being true.** Real chips aren't people. Moving the carrots takes time too, and a GPU often sits idle
 because the data arrives slowly.
 
-**Try this today.** Do [START-HERE.md](../START-HERE.md), then open Lesson 1.1.
+**Try this today.** Do [START-HERE.md](../START-HERE.md), then open [Lesson 1](../lesson-01-learning-from-examples/README.md).

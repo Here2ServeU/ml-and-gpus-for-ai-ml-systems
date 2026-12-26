@@ -1,32 +1,29 @@
-# Lesson 3.1: Save, Resume, and Choose the Machine
+# Lesson 5: Save, Resume, and Choose the Machine
 
-**Stage 3: Train Smart and Hand Off** · 25 minutes · free, on a normal laptop. No GPU needed
+25 minutes · free, on a normal laptop. No GPU needed
 
 > **Core idea:** Pay for work, not for waiting.
 
+**Before you start:** look for `(.venv)` at the start of your prompt. Not there? [Turn on your box](../START-HERE.md#turn-on-your-box).
 **Remember this?** The model file fits exactly. Is that enough? *(No. Running it needs extra memory.)*
+Every command works on Mac and Windows, typed exactly as written, from the course folder.
 
 ## The story
 
 You type a long paper and never press save. The power goes out at the last page. Now imagine you were paying
 by the hour.
 
-## The three steps
+**Your station:** the fifth one. You **rent the kitchen**, and save your work.
 
-| Step | What you do |
-|---|---|
-| **1.** | Save checkpoints often |
-| **2.** | Resume from the last one |
-| **3.** | Pick the smallest machine that does the job |
+```text
+taste and fix -> catch the memorizer -> stack the cooks -> bring in the helpers -> [RENT THE KITCHEN]
+```
 
-## New words
+**Three steps today:**
 
-| Word | Plain words |
-|---|---|
-| **Checkpoint** | Saved training progress |
-| **Resume** | Carry on from a checkpoint |
-| **Fine-tuning** | More training for a model that already exists |
-| **Inference** | Using a trained model |
+1. Save checkpoints often
+2. Resume from the last one
+3. Pick the smallest machine that does the job
 
 ## Your 25 minutes
 
@@ -43,9 +40,11 @@ by the hour.
 
 A long training run can take hours or days. Computers restart. Cheap rented machines can be taken back. So you press save.
 
+**Guess first:** the power goes out at step 70. Where do you start again?
+
 <!-- run -->
 ```bash
-python stage-3/lesson-3-1/demo/lost_work.py
+python lesson-05-save-resume-choose-the-machine/demo/lost_work.py
 ```
 
 **You should see:**
@@ -65,13 +64,25 @@ A **checkpoint** holds everything you need to carry on:
 
 Leave out the middle one, and the run starts again from a standstill. It still works, but it isn't the same run.
 
+## New words
+
+| Word | Plain words |
+|---|---|
+| **Checkpoint** | Saved training progress |
+| **Resume** | Carry on from a checkpoint |
+| **Fine-tuning** | More training for a model that already exists |
+
+One more, for later in this lesson: **Inference**: using a trained model.
+
 ## 2. Train, Fine-Tune, or Just Use? (4 min)
 
 Training from zero is the most expensive choice. Most teams never need it. Ask these four questions, in order:
 
+**Guess first:** do most teams need to train from zero?
+
 <!-- run -->
 ```bash
-python stage-3/lesson-3-1/demo/just_use.py
+python lesson-05-save-resume-choose-the-machine/demo/just_use.py
 ```
 
 **You should see:**
@@ -97,9 +108,11 @@ python stage-3/lesson-3-1/demo/just_use.py
 
 You pay by the hour, busy or not. So the real price is **cost x hours**, not the price tag.
 
+**Guess first:** which job costs less, the slow GPU or the fast one?
+
 <!-- run -->
 ```bash
-python stage-3/lesson-3-1/demo/cost_hours.py
+python lesson-05-save-resume-choose-the-machine/demo/cost_hours.py
 ```
 
 **You should see:**
@@ -123,7 +136,7 @@ Then plan the end: **when do you turn it off?** An idle GPU costs as much as a b
 
 You saw it above: the power goes out at step 70, and all 70 steps are gone. Lose it once here, where it's safe.
 
-1. Open `stage-3/lesson-3-1/demo/lost_work.py`. Change `SAVE_EVERY = None` to `SAVE_EVERY = 20`. Save, and run it.
+1. Open `lesson-05-save-resume-choose-the-machine/demo/lost_work.py`. Change `SAVE_EVERY = None` to `SAVE_EVERY = 20`. Save, and run it.
 
 **You should see:**
 
@@ -142,7 +155,7 @@ Copy the two half-done files:
 
 | Mac · Linux | Windows (PowerShell) |
 |---|---|
-| `cp stage-3/lesson-3-1/practice/machine_plan.md stage-3/lesson-3-1/practice/resume_train.py my-work/` | `Copy-Item stage-3/lesson-3-1/practice/machine_plan.md,stage-3/lesson-3-1/practice/resume_train.py my-work/` |
+| `cp lesson-05-save-resume-choose-the-machine/practice/machine_plan.md lesson-05-save-resume-choose-the-machine/practice/resume_train.py my-work/` | `Copy-Item lesson-05-save-resume-choose-the-machine/practice/machine_plan.md,lesson-05-save-resume-choose-the-machine/practice/resume_train.py my-work/` |
 
 **First, save and resume.** Open `my-work/resume_train.py`, and fill the three gaps:
 
@@ -169,14 +182,14 @@ To start over, delete `my-work/checkpoint.npz`.
 
 ## Checkpoint
 
-| Mac · Linux | Windows, or no `make` |
+| Mac and Windows | Shortcut, if you have `make` |
 |---|---|
-| `make my-check LESSON=3.1` | `python course.py my-check 3.1` |
+| `python course.py my-check 5` | `make my-check LESSON=5` |
 
 **You should see:**
 
 ```text
-Lesson 3.1 - Save, Resume, and Choose the Machine
+Lesson 5 - Save, Resume, and Choose the Machine
   Score: 3 / 3
 ```
 
@@ -194,12 +207,12 @@ Every line should say `[OK]`.
 
 ## Stuck?
 
-| You see | Do this |
-|---|---|
-| `SyntaxError` on the `np.savez` line | It takes names and values, like `weights=state["weights"]`, with commas between |
-| `KeyError: 'speed is not a file in the archive'` | The old checkpoint is missing something. Delete it, and train again |
-| It says `starting from step 0` the second time | No checkpoint was saved. Look at gap 3 |
-| "Pick the cheapest machine" | Cross out the ones that don't fit, then the ones that are too slow. Then compare totals |
+| You see | What it means | Do this |
+|---|---|---|
+| `SyntaxError` on the `np.savez` line | The save line isn't written the way Python wants | It takes names and values, like `weights=state["weights"]`, with commas between |
+| `KeyError: 'speed is not a file in the archive'` | The save file doesn't match the code | The old checkpoint is missing something. Delete it, and train again |
+| It says `starting from step 0` the second time | There's nothing to resume from | No checkpoint was saved. Look at gap 3 |
+| "Pick the cheapest machine" | Another machine does the job for less | Cross out the ones that don't fit, then the ones that are too slow. Then compare totals |
 
 ## Self-check
 
@@ -221,7 +234,7 @@ Tell them about the long paper with no save. Then ask: "What if you paid by the 
 
 **You can train and plan.** Next: MLOps, to keep models healthy.
 
-Bring your own project to the **[capstone](../../docs/CAPSTONE.md)**.
+Bring your own project to the **[capstone](../docs/CAPSTONE.md)**.
 
 ---
 

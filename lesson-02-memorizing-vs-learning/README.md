@@ -1,32 +1,29 @@
-# Lesson 1.2: Memorizing vs. Learning
+# Lesson 2: Memorizing vs. Learning
 
-**Stage 1: How Machines Learn** · 20 minutes · free, on a normal laptop. No GPU needed
+20 minutes · free, on a normal laptop. No GPU needed
 
 > **Core idea:** Good on homework, bad on the test.
 
+**Before you start:** look for `(.venv)` at the start of your prompt. Not there? [Turn on your box](../START-HERE.md#turn-on-your-box).
 **Remember this?** What is a baseline for? *(It shows whether the model learned anything useful.)*
+Every command works on Mac and Windows, typed exactly as written, from the course folder.
 
 ## The story
 
 A student memorizes last year's answers. The practice test is perfect. The real test has new questions, and he
 fails.
 
-## The three steps
+**Your station:** the second one. You **catch the memorizer**.
 
-| Step | What you do |
-|---|---|
-| **1.** | Hide some data |
-| **2.** | Compare the two scores |
-| **3. Fix the gap** | Simpler model or more data |
+```text
+taste and fix -> [CATCH THE MEMORIZER] -> stack the cooks -> bring in the helpers -> rent the kitchen
+```
 
-## New words
+**Three steps today:**
 
-| Word | Plain words |
-|---|---|
-| **Overfitting** | Memorizing instead of learning |
-| **Validation set** | Data used to choose between models |
-| **Test set** | Data used once at the end |
-| **Data leak** | The answer sneaks into the question |
+1. Hide some data
+2. Compare the two scores
+3. **Fix the gap:** simpler model or more data
 
 ## Your 20 minutes
 
@@ -43,9 +40,11 @@ fails.
 
 This model has a simple trick. It looks for the closest pet it has seen before, and copies the answer.
 
+**Guess first:** it copies the closest pet it has seen. What will it score on pets it already studied?
+
 <!-- run -->
 ```bash
-python stage-1/lesson-1-2/demo/perfect_score.py
+python lesson-02-memorizing-vs-learning/demo/perfect_score.py
 ```
 
 **You should see:**
@@ -59,13 +58,25 @@ on new examples:        66%
 
 That's **overfitting**: memorizing instead of learning. If you only looked at the first number, you'd ship it.
 
+## New words
+
+| Word | Plain words |
+|---|---|
+| **Overfitting** | Memorizing instead of learning |
+| **Validation set** | Data used to choose between models |
+| **Test set** | Data used once at the end |
+
+One more, for later in this lesson: **Data leak**: the answer sneaks into the question.
+
 ## 2. Read the Gap (4 min)
 
 Let the model ask more neighbors before it answers. It asks **k** of them, and takes a vote. A bigger k is a simpler, calmer model.
 
+**Guess first:** which k has the smallest gap that still does well?
+
 <!-- run -->
 ```bash
-python stage-1/lesson-1-2/demo/read_the_gap.py
+python lesson-02-memorizing-vs-learning/demo/read_the_gap.py
 ```
 
 **You should see:**
@@ -109,7 +120,7 @@ This demo has the leaky column in it:
 
 <!-- run -->
 ```bash
-python stage-1/lesson-1-2/demo/leak.py
+python lesson-02-memorizing-vs-learning/demo/leak.py
 ```
 
 **You should see:**
@@ -120,7 +131,7 @@ on new examples: 100%
 
 100% on new pets! Don't celebrate.
 
-1. Open `stage-1/lesson-1-2/demo/leak.py`. Find the leaky column in the comment.
+1. Open `lesson-02-memorizing-vs-learning/demo/leak.py`. Find the leaky column in the comment.
 2. Change `USE_LEAK = True` to `USE_LEAK = False`. Save, and run it.
 
 **You should see:**
@@ -139,7 +150,7 @@ Copy the half-done file:
 
 | Mac · Linux | Windows (PowerShell) |
 |---|---|
-| `cp stage-1/lesson-1-2/practice/fix_overfit.py my-work/` | `Copy-Item stage-1/lesson-1-2/practice/fix_overfit.py my-work/` |
+| `cp lesson-02-memorizing-vs-learning/practice/fix_overfit.py my-work/` | `Copy-Item lesson-02-memorizing-vs-learning/practice/fix_overfit.py my-work/` |
 
 Open `my-work/fix_overfit.py`, and fill the three gaps:
 
@@ -155,14 +166,14 @@ python my-work/fix_overfit.py
 
 ## Checkpoint
 
-| Mac · Linux | Windows, or no `make` |
+| Mac and Windows | Shortcut, if you have `make` |
 |---|---|
-| `make my-check LESSON=1.2` | `python course.py my-check 1.2` |
+| `python course.py my-check 2` | `make my-check LESSON=2` |
 
 **You should see:**
 
 ```text
-Lesson 1.2 - Memorizing vs. Learning
+Lesson 2 - Memorizing vs. Learning
   Score: 3 / 3
 ```
 
@@ -170,12 +181,12 @@ If something is off, it gives you a hint. It never shows the answer.
 
 ## Stuck?
 
-| You see | Do this |
-|---|---|
-| `NameError: name '____' is not defined` | A gap is still there. Search the file for `____` |
-| `KeyError: '____'` | Gap 3 sits inside quotes. Type the name of a score there |
-| Every gap is 0 | You scored the studied pets twice. Look at gap 1 |
-| The best is k=1 | You chose by the studied score. That rewards memorizing |
+| You see | What it means | Do this |
+|---|---|---|
+| `NameError: name '____' is not defined` | Python met a gap you haven't filled | Search the file for `____` |
+| `KeyError: '____'` | The score's name is still a gap | Gap 3 sits inside quotes. Type the name of a score there |
+| Every gap is 0 | You compared one score with itself | You scored the studied pets twice. Look at gap 1 |
+| The best is k=1 | You picked the model that memorizes best | You chose by the studied score. That rewards memorizing |
 
 ## Self-check
 
@@ -197,7 +208,7 @@ Ask them to memorize three phone numbers, then ask for a fourth. What did they l
 
 **You can spot a cheater.** Next: build a tiny brain.
 
-Go to **[Lesson 2.1: A Small Neural Network](../../stage-2/lesson-2-1/README.md)**.
+Go to **[Lesson 3: A Small Neural Network](../lesson-03-a-small-neural-network/README.md)**.
 
 ---
 
